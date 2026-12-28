@@ -204,7 +204,35 @@ header .themebadge:focus-visible,.text .sitefooter a:focus-visible{outline:2px s
 /* Native Hugo TOC may be deeper than the article outline defaults. */
 .toc #TableOfContents ul ul ul ul a,.toc #TableOfContents ul ul ul ul ul a{padding-left:32px}
 
-/* SONGBLOG_SITE_PV_V1: keep the original two footer items, add a full-width responsive count row. */
-.sitefooter[data-songblog-site-pv="1"]{flex-wrap:wrap;row-gap:4px}
-.sitefooter[data-songblog-site-pv="1"] .pine-site-pv{flex:0 0 100%;min-width:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.sitefooter[data-songblog-site-pv="1"] .pine-site-pv{text-align:left}}
+/* Optional site PV. Preserve the normal footer's small, muted typography. */
+.sitefooter.pine-sitefooter-with-pv{align-items:center;gap:8px 16px}
+.pine-footer-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.pine-footer-credit{margin-left:auto}
+.pine-site-pv{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sitefooter.pine-site-pv-only{justify-content:flex-start;margin-top:32px;padding-top:15px}
+@media(max-width:600px){.pine-footer-credit{margin-left:0;flex-basis:100%}}
+
+/* Desktop directory toggle: independent from the mobile overlay and category accordions. */
+.pine-directory-toggle{display:none;flex:none;width:34px;height:34px;place-items:center;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--muted)}
+.pine-directory-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.pine-directory-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pine-directory-toggle .pine-directory-open,.pine-directory-toggle[aria-expanded="false"] .pine-directory-close{display:none}
+.pine-directory-toggle[aria-expanded="false"] .pine-directory-open{display:block}
+@media(min-width:731px){
+ header:has(.pine-directory-toggle:not([hidden])){gap:clamp(10px,1.6vw,24px)}
+ header:has(.pine-directory-toggle:not([hidden])) .topnav{min-width:0;overflow-x:auto;scrollbar-width:none}
+ header:has(.pine-directory-toggle:not([hidden])) .topnav::-webkit-scrollbar{display:none}
+ .pine-directory-toggle:not([hidden]){display:grid}
+ :root[data-pine-directory-collapsed="true"] .layout:not(.landing){grid-template-columns:minmax(0,1fr) 232px}
+ :root[data-pine-directory-collapsed="true"] .layout:not(.landing)>.sidebar{display:none}
+ :root[data-pine-directory-collapsed="true"] .layout.overview{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:731px) and (max-width:1150px){
+ :root[data-pine-directory-collapsed="true"] .layout:not(.landing){grid-template-columns:minmax(0,1fr)}
+}
+
+/* Keep the card's original flex sizing with two independent project actions. */
+.projects-grid .project-actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.projects-grid .project-actions .arrow{margin-top:0;padding-top:10px;text-decoration:none;color:var(--accent)}
+.projects-grid .project-actions .arrow:hover{text-decoration:underline}
+.projects-grid .project-actions .arrow:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
