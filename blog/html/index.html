@@ -1,0 +1,224 @@
+<!doctype html><html lang=zh-cn><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>html入门知识点 · 松果博客</title><link rel=icon type=image/svg+xml href=/pine.svg><meta name=robots content="noindex,follow"><link rel=canonical href=https://hugo.mxsong.com/blog/html/><meta name=description content=" title: html入门知识点
+date: 2017-07-13 17:02:31
+categories: Tech
+tags:
+Html 最近简单学习了一下html，看到这么一篇文章《HTML入门的简单学习》，总结下来，方便以后查阅。
+HTML简介 1.1 HTML(Haper Text Markup …"><script>try{localStorage.getItem("pine-color-scheme")==="dark"&&(document.documentElement.dataset.pineTheme="dark")}catch{}</script><link rel=stylesheet href=/css/pine.css></head><body style="--pine-hero-url:url('/pine-hero.svg')"><header><button class=mobile type=button aria-label=展开目录 aria-controls=pine-directory aria-expanded=false>☰</button><a class=brand href=/><span class=mark><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7c-3 8-15 13-20 24-7 15 5 26 20 26s27-11 20-26C47 20 35 15 32 7z" fill="currentColor" opacity=".14"/><path d="M32 7c-3 8-15 13-20 24-7 15 5 26 20 26s27-11 20-26C47 20 35 15 32 7z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M25 20l7 5 7-5M16 30l8 6 8-6 8 6 8-6M15 41l9 6 8-6 8 6 9-6M24 51l8 5 8-5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>松果博客</a><nav class=topnav aria-label=博客目录><a href=/>主页</a><a class=active aria-current=page href=/blog/>博客</a><a href=/tags/>标签</a><a href=/projects/>项目</a><a href=/archive/>归档</a><a href=/links/>友链</a><a href=/about/>关于</a></nav><a class=themebadge href=https://github.com/dreamay/hugo-theme-pine rel="noopener noreferrer">Pine Theme</a>
+<button class=pine-color-toggle type=button aria-label=深色模式 aria-pressed=false title=切换到深色模式 hidden><svg class="pine-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A8.6 8.6.0 0110.65 3.1 8.6 8.6.0 1020.9 13.35z"/></svg><svg class="pine-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93 6.34 6.34m11.32 11.32 1.41 1.41m-14.14.0 1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button></header><div class=layout><aside class=sidebar id=pine-directory><div class=directory-head><div class=bookname>博客目录</div><button id=toggle-groups class=toggle-groups aria-label=展开或折叠全部分类>全部展开</button></div><div class=bookmeta>81 篇笔记 · 按主题组织</div><label class=search>⌕ <input id=filter type=search placeholder=搜索标题、正文和代码 aria-label=搜索标题、正文和代码 data-index-url=/pine-search.json></label><section class=pine-search-results hidden aria-label=搜索结果><p class=pine-search-status role=status></p><ul class=pine-search-list></ul></section><a href=/blog/>⌂ 博客首页</a>
+<a class=tag-directory-link href=/tags/># 文章标签 <span>18</span></a><details class=group><summary>StarRocks<span>3</span></summary><a class=postlink href=/blog/mpp-pipeline-vs-grouped-execution-vs-stage-by-stage/ title="MPP Pipeline VS Grouped Execution VS Stage By Stage">MPP Pipeline VS Grouped Execution VS Stage By Stage</a><a class=postlink href=/blog/starrocks/ title=StarRocks安装部署>StarRocks安装部署</a><a class=postlink href=/blog/starrocks-1000-questions/ title="StarRocks 一千问（持续更新）">StarRocks 一千问（持续更新）</a></details><details class=group><summary>ChatGPT<span>1</span></summary><a class=postlink href=/blog/chatgpt-academic/ title=chatgpt_academic>chatgpt_academic</a></details><details class=group><summary>MacOS<span>4</span></summary><a class=postlink href=/blog/xxx-app-xxx/ title="xxx.app 已损坏，无法打开，你应该将它移到废纸篓/打不开 xxx，因为它来自身份不明的开发者解决方法">xxx.app 已损坏，无法打开，你应该将它移到废纸篓/打不开 xxx，因为它来自身份不明的开发者解决方法</a><a class=postlink href=/blog/post-fa5851eb33/ title=黑苹果>黑苹果</a><a class=postlink href=/blog/post-8733b8feaf/ title=软件下载>软件下载</a><a class=postlink href=/blog/macbook/ title=Macbook显示文件已损坏>Macbook显示文件已损坏</a></details><details class=group><summary>Win10<span>4</span></summary><a class=postlink href=/blog/post-23f26fa7da/ title=软件工具分享>软件工具分享</a><a class=postlink href=/blog/wsl2-ip-xshell/ title=wsl2静态IP与Xshell连接>wsl2静态IP与Xshell连接</a><a class=postlink href=/blog/win10-docker/ title=win10安装docker>win10安装docker</a><a class=postlink href=/blog/win10-hyper-v/ title=win10没有Hyper-v的解决方法>win10没有Hyper-v的解决方法</a></details><details class=group open><summary>hexo博客导入<span>34</span></summary><a class=postlink href=/blog/anaconda-cuda-cudnn-tensorflow-win10/ title=Anaconda+CUDA+CUDNN+Tensorflow在Win10上安装总结>Anaconda+CUDA+CUDNN+Tensorflow在Win10上安装总结</a><a class=postlink href=/blog/bp/ title=BP神经网络>BP神经网络</a><a class=postlink href=/blog/java-appletviewer/ title='"Java设计环境和警告:不能读取AppletViewer的属性"'>"Java设计环境和警告:不能读取AppletViewer的属性"</a><a class=postlink href=/blog/post-4ef437df96/ title=数据集（持续更新）>数据集（持续更新）</a><a class=postlink href=/blog/hexo/ title=Hexo常用部署命令总结（持续更新）>Hexo常用部署命令总结（持续更新）</a><a class=postlink href=/blog/elasticsearch/ title=Elasticsearch安装踩坑总结>Elasticsearch安装踩坑总结</a><a class=postlink href=/blog/java/ title=Java基础-内部类>Java基础-内部类</a><a class=postlink href=/blog/java-2/ title=Java基础-引用类型操作符>Java基础-引用类型操作符</a><a class=postlink href=/blog/java-3/ title=Java基础-接口>Java基础-接口</a><a class=postlink href=/blog/jupyter-notebook/ title="修改Jupyter Notebook的启动目录">修改Jupyter Notebook的启动目录</a><a class=postlink href=/blog/post-b22e82c973/ title=让我留在你身边>让我留在你身边</a><a class=postlink href=/blog/markdownpad2/ title=MarkDownPad2注册码>MarkDownPad2注册码</a><a class=postlink href=/blog/post-f2506f8897/ title=向往>向往</a><a class=postlink href=/blog/post-212ec90be2/ title=我快要撑不下去了>我快要撑不下去了</a><a class=postlink href=/blog/iis/ title=使用IIS实现域名跳转>使用IIS实现域名跳转</a><a class=postlink href=/blog/post-e09a49b76a/ title=鼓楼先生>鼓楼先生</a><a class=postlink href=/blog/post-45a164daac/ title=戳心“乐评”>戳心“乐评”</a><a class=postlink href=/blog/windows-mysql-104510541820/ title=Windows下Mysql免安装版出现的常见错误（1045,1054,1820）>Windows下Mysql免安装版出现的常见错误（1045,1054,1820）</a><a class=postlink href=/blog/windows/ title=Windows常用的一些软件>Windows常用的一些软件</a><a class=postlink href=/blog/python/ title=Python资源大全中文版>Python资源大全中文版</a><a class=postlink href=/blog/mysql-3/ title=MySQL入门知识点>MySQL入门知识点</a><a class=postlink href=/blog/hello-world/ title=hello-world>hello-world</a><a class=postlink href=/blog/post-7b126e7c27/ title=不蒜子无法使用的问题>不蒜子无法使用的问题</a><a class=postlink href=/blog/github/ title=从七牛云过期域名中下载文件并部署到github>从七牛云过期域名中下载文件并部署到github</a><a class=postlink href=/blog/ubuntu16-04-cuda9-0-cudnn7-0-faster-rcnn-tensorflow1-5/ title="Ubuntu16.04+CUDA9.0+CUDNN7.0+Faster RCNN+Tensorflow1.5">Ubuntu16.04+CUDA9.0+CUDNN7.0+Faster RCNN+Tensorflow1.5</a><a class=postlink href=/blog/object-detection/ title=Object-Detection>Object-Detection</a><a class=postlink href=/blog/top-deep-learning-projects/ title=Top-Deep-Learning-Projects>Top-Deep-Learning-Projects</a><a class="postlink current" href=/blog/html/ title=html入门知识点>html入门知识点</a><a class=postlink href=/blog/post-341a97426e/ title=写出这些句子的人，我十辈子都追不上了>写出这些句子的人，我十辈子都追不上了</a><a class=postlink href=/blog/hexo-google/ title=hexo博客被Google和百度收录>hexo博客被Google和百度收录</a><a class=postlink href=/blog/hexo-2/ title=hexo博客域名解析>hexo博客域名解析</a><a class=postlink href=/blog/hexo-github-coding/ title=hexo博客同时托管到github和coding>hexo博客同时托管到github和coding</a><a class=postlink href=/blog/markdown/ title=Markdown简明语法>Markdown简明语法</a><a class=postlink href=/blog/win10-vc-6-0-0xc0000142/ title=win10更新后VC-6-0无法正常运行-0xc0000142>win10更新后VC-6-0无法正常运行-0xc0000142</a></details><details class=group><summary>BigData<span>5</span></summary><a class=postlink href=/blog/hive-tpc-h-orc/ title=Hive使用数据集TPC-H，并将数据转换为orc格式>Hive使用数据集TPC-H，并将数据转换为orc格式</a><a class=postlink href=/blog/docker-hadoop-hive-apple-m1-macbookpro/ title="Docker搭建Hadoop环境和Hive数据库-Apple M1 MacBookPro">Docker搭建Hadoop环境和Hive数据库-Apple M1 MacBookPro</a><a class=postlink href=/blog/mpp/ title=MPP架构>MPP架构</a><a class=postlink href=/blog/post-c7bfee514a/ title=分布式架构的相关重要概念>分布式架构的相关重要概念</a><a class=postlink href=/blog/datax-mysql-postgresql/ title=Datax同步mysql至postgresql>Datax同步mysql至postgresql</a></details><details class=group><summary>MySQL<span>4</span></summary><a class=postlink href=/blog/mysql/ title=MySQL主备集群断电后无法启动修复>MySQL主备集群断电后无法启动修复</a><a class=postlink href=/blog/mysql-2/ title=MySQL搭建主从>MySQL搭建主从</a><a class=postlink href=/blog/mysqldump-csv/ title=mysqldump导出csv数据>mysqldump导出csv数据</a><a class=postlink href=/blog/is-not-allowed-to-connect-to-this-mysql-server/ title="is not allowed to connect to this MySQL server">is not allowed to connect to this MySQL server</a></details><details class=group><summary>Linux<span>11</span></summary><a class=postlink href=/blog/curl/ title=curl>curl</a><a class=postlink href=/blog/post-f16a00d612/ title=文件字符集格式转换>文件字符集格式转换</a><a class=postlink href=/blog/post-73d3ae1faf/ title=自动清理脚本>自动清理脚本</a><a class=postlink href=/blog/io/ title=查看磁盘IO命令>查看磁盘IO命令</a><a class=postlink href=/blog/post-0dfbe902b8-2/ title=常用命令>常用命令</a><a class=postlink href=/blog/post-3dcd6747f5/ title=硬盘常用操作>硬盘常用操作</a><a class=postlink href=/blog/post-af86e20fc5/ title=配置集群免密>配置集群免密</a><a class=postlink href=/blog/ntp/ title=NTP服务>NTP服务</a><a class=postlink href=/blog/ping-name-or-service-not-known/ title="虚拟机ping报错Name or service not known">虚拟机ping报错Name or service not known</a><a class=postlink href=/blog/centos-gcc/ title=centos更新gcc版本>centos更新gcc版本</a><a class=postlink href=/blog/centos7-cmake-v2-8-12-2-v3-14-5/ title="Centos7 cmake 版本升级（由 v2.8.12.2 升级至 v3.14.5）">Centos7 cmake 版本升级（由 v2.8.12.2 升级至 v3.14.5）</a></details><details class=group><summary>Java<span>3</span></summary><a class=postlink href=/blog/jmeter/ title=Jmeter>Jmeter</a><a class=postlink href=/blog/jdk/ title="JDK 下载">JDK 下载</a><a class=postlink href=/blog/jar/ title=jar包下载不下来>jar包下载不下来</a></details><details class=group><summary>Python<span>2</span></summary><a class=postlink href=/blog/linux-python/ title="Linux Python 环境移植">Linux Python 环境移植</a><a class=postlink href=/blog/python-tar-xz/ title="安装 Python.tar.xz">安装 Python.tar.xz</a></details><details class=group><summary>Git<span>2</span></summary><a class=postlink href=/blog/git/ title=git命令>git命令</a><a class=postlink href=/blog/github-gitee-incorrect-username-or-password-access-token/ title="github/gitee提交代码时密码输错不能上传的解决方法Incorrect username or password ( access token )">github/gitee提交代码时密码输错不能上传的解决方法Incorrect username or password ( access token )</a></details><details class=group><summary>Go<span>1</span></summary><a class=postlink href=/blog/go/ title=初试Go>初试Go</a></details><details class=group><summary>Docker<span>2</span></summary><a class=postlink href=/blog/post-0dfbe902b8/ title=常用命令>常用命令</a><a class=postlink href=/blog/windows-wsl2-docker/ title=Windows子系统(WSL2)中自定义安装docker并换源>Windows子系统(WSL2)中自定义安装docker并换源</a></details><details class=group><summary>虚拟机<span>1</span></summary><a class=postlink href=/blog/post-f129bb5e13/ title=虚拟机扩容>虚拟机扩容</a></details><details class=group><summary>Hexo<span>1</span></summary><a class=postlink href=/blog/pine-theme-guide/ title="Pine 主题安装与使用指南：从零搭建 Hexo 博客">Pine 主题安装与使用指南：从零搭建 Hexo 博客</a></details><details class=group><summary>未分类<span>3</span></summary><a class=postlink href=/blog/macbook-2/ title=Macbook显示文件已损坏>Macbook显示文件已损坏</a><a class=postlink href=/blog/jdk-2/ title=一键安装jdk脚本>一键安装jdk脚本</a><a class=postlink href=/blog/readmefirst/ title=ReadmeFirst>ReadmeFirst</a></details></aside><main class=main><article class=doc><div class=crumb><a href=/blog/>博客</a><span> / </span>hexo博客导入</div><h1 class=title>html入门知识点</h1><div class=meta>MXSONG · 2017-07-13<div class=article-tags aria-label=文章标签><a class=pine-tag-link href=/tags/hexo%E5%8D%9A%E5%AE%A2%E5%AF%BC%E5%85%A5/ rel=tag><span># Hexo博客导入</span></a></div></div><div class=text><hr><p>title: html入门知识点<br>date: 2017-07-13 17:02:31<br>categories: Tech<br>tags:</p><ul><li>Html</li></ul><hr><p>最近简单学习了一下html，看到这么一篇文章<a href=http:_www.cnblogs.com_biehongli_p_5772432>《HTML入门的简单学习》</a>，总结下来，方便以后查阅。</p><h1 id=html简介>HTML简介</h1><p>1.1 HTML(Haper Text Markup language):超文本标记语言<br>超文本就是指页面内可以包含图片，链接，甚至音乐，程序等非文字元素。</p><p>1.2 开发工具：Adobe Dreamwearver cs5</p><p>1.3 HTML的基本结构<br>1.3.1：HTML文档标记：<br>1.3.2：HTML文档头标记：<br>1.3.3：标记内容可以存放：title,meta,style,link等<br>1.3.4：HTML文件标题标记：<br>1.3.5：页面的元信息：<br>1.3.5.1:显示字符集的设定<br>1.3.5.2:刷新<br>1.3.5.3:向搜索引擎提供查询关键字:</p><p>1.2.6：HTML文档主题标记：</p><p>1.4：HTML文档保存格式<br>包含两种，分别是html,htm;<br>1.5：HTML语法不区分大小写，建议尽量使用小写<br>使用小写，阅读性比较高。<br>1.6：文档注释</p><h1 id=html字体实体>HTML字体实体</h1><table><thead><tr><th></th><th></th><th></th></tr></thead><tbody><tr><td>显示结果</td><td>描述</td><td>实体表述</td></tr><tr><td></td><td>空格</td><td><code>&amp;nbsp;</code></td></tr><tr><td>&lt;</td><td>小于号</td><td><code>&amp;lt;</code></td></tr><tr><td>></td><td>大于号</td><td><code>&amp;gt;</code></td></tr><tr><td>&</td><td>和号</td><td><code>&amp;amp;</code></td></tr><tr><td>"</td><td>引号</td><td><code>&amp;quot;</code></td></tr><tr><td>'</td><td>撇号</td><td><code>&amp;qpos;</code></td></tr><tr><td>&mldr;</td><td>&mldr;</td><td>&mldr;</td></tr></tbody></table><h1 id=html常用文档设置标记>HTML常用文档设置标记</h1><p>3.1. 格式标记</p><figure class="highlight text"><pre tabindex=0><code>   &lt;br/&gt;换行  &lt;p&gt;段落   &lt;center&gt;居中对齐
+   
+&lt;pre&gt;预格式化标记   &lt;hr/&gt;水平线割线       
+   &lt;div&gt;分区显示标记，也称为层标记，div+css进行网页标记
+   列表标记：&lt;ul&gt;无序列表   &lt;ol&gt;有序列表   
+   &lt;dl&gt;定义型列表，可以用来做软件说明</code></pre></figure><p>3.2. 文本标记<br>hn标题标记，h1最大，h6最小<br>font字体设置标记<br>b粗体<br>i斜体<br>em表示强调斜体<br>strong表示强调显示粗体<br>small小型字体<br>u下划线<br>del删除线</p><p><strong>案例的简单应用源码如下</strong></p><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html字符实体&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor=&#34;green&#34;&gt;&lt;!--bgcolor设置背景颜色--&gt;
+&lt;center&gt;            
+&lt;p&gt;《春晓》&lt;/p&gt;&lt;hr width=80% color=&#34;red&#34; size=10/&gt;
+&lt;p&gt;春眠不觉晓，处处闻啼鸟。&lt;/p&gt;
+
+&lt;div&gt;夜来风雨声，花落知多少。&lt;/div&gt;
+
+&lt;pre&gt;
+《悯农》
+春种一粒粟，秋成万颗子。
+四海无闲田，农夫犹饿死。
+锄禾日当午，汗滴禾下土。
+谁知盘中餐，粒粒皆辛苦。
+&lt;/pre&gt;
+&lt;/center&gt;
+&lt;ul&gt;
+    &lt;li&gt;1:小米&lt;/li&gt;
+    &lt;li&gt;2:魅族&lt;/li&gt;
+    &lt;li&gt;3:华为&lt;/li&gt;
+    &lt;li&gt;4:vivo&lt;/li&gt;
+    &lt;li&gt;5:ppo&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr/&gt;
+&lt;ol type=&#34;A&#34;&gt;
+    &lt;li&gt;java&lt;/li&gt;
+    &lt;li&gt;c&lt;/li&gt;
+    &lt;li&gt;c++&lt;/li&gt;
+    &lt;li&gt;javascript&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr/&gt;
+&lt;ol type=&#34;a&#34;&gt;
+    &lt;li&gt;java&lt;/li&gt;
+    &lt;li&gt;c&lt;/li&gt;
+    &lt;li&gt;c++&lt;/li&gt;
+    &lt;li&gt;javascript&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr/&gt;
+&lt;ol type=&#34;i&#34;&gt;
+    &lt;li&gt;java&lt;/li&gt;
+    &lt;li&gt;c&lt;/li&gt;
+    &lt;li&gt;c++&lt;/li&gt;
+    &lt;li&gt;javascript&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr/&gt;
+&lt;dl&gt;
+    &lt;dt&gt;软件说明&lt;/dt&gt;
+    &lt;dd&gt;非常好用的软件&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;h1&gt;《悯农》&lt;/h1&gt;
+&lt;h2&gt;《悯农》&lt;/h2&gt;
+&lt;h3&gt;《悯农》&lt;/h3&gt;
+&lt;h4&gt;《悯农》&lt;/h4&gt;
+&lt;h5&gt;《悯农》&lt;/h5&gt;
+&lt;h6&gt;《悯农》&lt;/h6&gt;
+
+&lt;pre&gt;
+&lt;b&gt;春种一粒粟，&lt;/b&gt;秋成万颗子。
+&lt;font face=&#34;楷体&#34; size=10&gt;四海无闲田，&lt;/font&gt;农夫犹饿死。
+&lt;u&gt;锄禾日当午，&lt;/u&gt;汗滴禾下土。
+&lt;del&gt;谁知盘中餐，&lt;/del&gt;&lt;i&gt;粒粒皆辛苦。&lt;/i&gt;
+&lt;/pre&gt;
+&lt;p&gt;&lt;small&gt;原价：&lt;/small&gt;&lt;del&gt;100元&lt;/del&gt;&lt;/p&gt;
+&lt;p&gt;现价：50元&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><h1 id=图像标记>图像标记</h1><p>知识分析：路径分为相对路径和绝对路径<br>（1）相对路径，就是在同一个网站下，不同文件之间的的位置定位。引用的文件是相对当前网页的位置而言的，根据这个相对位置得出相对路径。<br>（2）绝对路径，指的是完整的路径。<br><code>&lt;img></code>图像标记，格式支持jpg,png,gif,jpeg;<br>4.1. 使用方法，<code>&lt;img src="路径/文件名.图片格式" width="属性值" height="属性值" border="属性值" alt="属性值"></code><br>4.2. <code>&lt;img></code>标记的属性<br>src属性，作用指定我们要加载的图片的路径和图片的名称以及图片格式<br>width属性，作用指定图片的宽度，单位px,em,cm,mm<br>height属性，作用指图片的高度，单位px,em,cm,mm<br>border属性，作用指定图标的边框宽度，单位px,em,cm,mm<br>alt属性:<br>作用1，当网页上的图片被加载完成后，鼠标移动到上面去，会显示这个图片指定的属性文字<br>作用2，如果图像没有下载或者加载失败，会用文字来代替图像显示<br>作用3，搜索引擎可以通过这个属性的文字来抓取图片</p><h1 id=超链接的使用>超链接的使用</h1><p>5.1. 基本语法，<code>&lt;a href="" target="打开方式" name="页面锚点名称">链接文字或者图片&lt;/a></code><br>5.2. 属性<br>5.2.1. href属性<br>链接的地址，链接的地址可以是一个网页，也可以是一个视频，图片，音乐等等<br>5.2.2. name属性<br>指定页面的锚点名称<br>5.2.3. target属性，作用：定义超链接的打开方式<br>_blank:在一个新的窗口中打开链接<br>_self(默认值)：在当前窗口中打开链接<br>_parent:在父窗口中打开页面，框架中使用较多<br>_top:在顶层窗口中打开文件，框架中使用较多</p><p><strong>案例运行如下</strong></p><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html字符实体&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor=&#34;green&#34;&gt;&lt;!--bgcolor设置背景颜色--&gt;
+    &lt;img src=&#34;2.jpg&#34; alt=&#34;美女&#34; title=&#34;美女&#34; width=150 height=200/&gt;
+    &lt;!--图像的学习关键在于路径的设置，如果在同一目录下，设置如上面一行代码所示--&gt;
+    &lt;img src=&#34;image/1.jpg&#34; alt=&#34;帅哥&#34; title=&#34;帅哥&#34; width=150 height=200/&gt;
+    &lt;!--图像的学习关键在于路径的设置，如果也是在同一目录下，设置如上面一行代码所示--&gt;
+    &lt;img src=&#34;../image/3.jpg&#34; alt=&#34;帅哥&#34; title=&#34;帅哥&#34; width=150 height=200/&gt;
+    &lt;!--图像的学习关键在于路径的设置，如果是在上一目录下，设置如上面一行代码所示--&gt;
+    &lt;a href=&#34;http://www.baidu.com&#34; target=&#34;_self&#34; name=&#34;不会就问百度&#34;&gt;百度&lt;/a&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><p><strong>小说文本案例代码如下</strong></p><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html字符实体&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor=&#34;green&#34;&gt;&lt;!--bgcolor设置背景颜色--&gt;
+    &lt;a name=&#34;menu&#34;&gt;目录&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;#text1&#34;&gt;第1章 大荒&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;#text2&#34;&gt;第2章 祭祀&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;#text3&#34;&gt;第3章 准备&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;#text4&#34;&gt;第4章 返祖&lt;/a&gt;&lt;br/&gt;
+    
+    &lt;hr/&gt;
+        &lt;a name=&#34;text1&#34;&gt;&lt;/a&gt;
+        
+&lt;pre&gt;
+            小说文本1
+        &lt;/pre&gt;
+        
+        &lt;a name=&#34;text2&#34;&gt;&lt;/a&gt;
+        
+&lt;pre&gt;
+            小说文本1
+        &lt;/pre&gt;
+        
+        &lt;a name=&#34;text3&#34;&gt;&lt;/a&gt;
+        
+&lt;pre&gt;
+            小说文本1
+        &lt;/pre&gt;
+        
+        &lt;a name=&#34;text4&#34;&gt;&lt;/a&gt;
+        
+&lt;pre&gt;
+            小说文本1
+        &lt;/pre&gt;
+    &lt;a href=&#34;#menu&#34;&gt;顶部&lt;/a&gt;    
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><h1 id=table表格>table表格</h1><p>6.1. table标记<br>基本格式:``<br>table标记的属性<br>width属性：表示表格的宽度，他的值可以是像素px也可以是父级元素的百分比%<br>height属性：表示表格的高度，他的值可以是像素px也可以是父级元素的百分比%<br>border属性：表示表格外边框的宽度<br>align属性：表格的显示位置(默认值是left,值有left居左显示，center居中显示，right居右显示)<br>cellpadding属性：单元格内容与单元格边框的显示距离，单位像素<br>cellspacing属性：单元格之间的间距，默认是2px,单位像素<br>frame属性：<br>rules属性：none(默认值)表示无分割线，all表示包括所有分割线<br>rows表示仅有行分割线，clos表示仅有列分割线，grouops表示仅有行组和列祖之间有分割线</p><p>6.2. <code>&lt;caption></code>标记<br>什么时候使用：使用如果表格需要标题，那么就可以使用caption标记<br>如何正确使用：caption属性的插入位置，直接位于table属性之后，tr表格行之前<br>align属性：top标题放在表格的上部，botton标题放在表格的下部<br>left标题放在表格的左部，right标题放在表格的右部<br>6.3. tr标记<br>定义表格的一行，对于每一个表格行，都是有一对<code>&lt;tr>&lt;/tr></code>标记表示，每一行<code>&lt;tr></code>标记内可以嵌套多个<code>&lt;td></code>或者<code>&lt;th></code>标记<br>可选属性：bgcolor属性设置背景颜色<br>align属性：设置垂直方向对齐方式<br>valign属性：设置水平方向对齐方式<br>6.4. td和th标记<br>bgcolor:设置单元格背景<br>align:设置单元格对齐方式<br>valign:设置单元格垂直对齐方式<br>width:设置单元格宽度<br>height:设置单元格高度<br>rowspan:设置单元格所占行数<br>colspan:设置单元格所占列数<br>6.5. thead(tr,th),tbody(tr,td),tfoot(tr,td);</p><p><strong>案例源码如下所示</strong></p><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html字符实体&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor=&#34;green&#34;&gt;&lt;!--bgcolor设置背景颜色--&gt;
+    | 姓名 | 年龄 | 性别 | 电话 | QQ |
+| --- | --- | --- | --- | --- |
+| 别先生 | 22 | 男 | 152360**** | 1748***** |
+| 刘先生 | 22 | 男 | 158465**** | 4548***** |
+| 李先生 | 22 | 男 | 157516**** | 1771***** |
+| 一共多少人 | ？？？ |
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><h1 id=html框架切忌不可以放在body标签之间>HTML框架(切忌，不可以放在body标签之间)</h1><p>7.1. 什么事框架？框架是将浏览器划分为不同的部分，每一部分加载不同的页面，实现在同一浏览器窗口中加载多个页面的效果<br>7.2. <code>&lt;frameset></code>划分框架标记<br>语法格式：<code>&lt;frameset>...&lt;frameset></code><br>属性：<br>cols:使用像素数和%分割左右窗口，"*&ldquo;表示剩余部分<br>如果使用<code>"*"</code>,<code>"*"</code>代表框架平均分成2个<br>如果使用<code>"*"</code>,<code>"*"</code>,<code>"*"</code>表示框架平均分成3个<br>rows:使用像素数和%分割上下窗口，<code>"*"</code>表示剩余部分<br>frameborder:指定是否显示边框，0不显示，1显示<br>border:设置边框的大小，默认值5像素<br>7.3. <code>&lt;frame></code>子窗口标记<br><code>&lt;frame></code>标记是一个单标记，该标记必须放在frameset中使用，在frameset中设置了几个窗口，就必须对应几个frame框架，而且还必须使用src属性指定一个网页<br>属性：src属性加载网页文件的URL地址<br>name:框架名称，是链接标记的target所要参数<br>noresize:表示不能调整框架大小，没有设置时就可以调整<br>scrolling:是否需要滚动条，值auto根据需要自动出现，yes有，no无<br>frameborder:是否需要边框，值1显示边框，值0不显示边框</p><p>7.4. frame和iframe的区别</p><ol><li><p>frame不能脱离frameset单独使用，iframe可以</p></li><li><p>frame不能放在body中，iframe可以</p></li><li><p>iframe是被嵌入在网页的元素，而frame用于组成一个网页的多个框架</p></li></ol><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html中的框架&lt;/title&gt;
+&lt;/head&gt;
+&lt;frameset rows=&#34;25%,*&#34;&gt;
+    &lt;frame src=&#34;top&#34;&gt;
+        &lt;frameset cols=&#34;25%,*&#34;&gt;
+            &lt;frame src=&#34;left&#34;/&gt;
+            &lt;frame src=&#34;right&#34; name=&#34;rightname&#34;/&gt;
+        &lt;/frameset&gt;
+&lt;/frameset&gt;
+&lt;body&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html中的框架&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;LOGO&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html中的框架&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href=&#34;http://www.baidu.com&#34; target=&#34;rightname&#34;&gt;百度&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;http://www.jd.com&#34; target=&#34;rightname&#34;&gt;京东&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;http://www.taobao.com&#34; target=&#34;rightname&#34;&gt;淘宝&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;&#34;&gt;注册&lt;/a&gt;&lt;br/&gt;
+    &lt;a href=&#34;&#34;&gt;登陆&lt;/a&gt;&lt;br/&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html中的框架&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><h1 id=表单设计>表单设计</h1><p>8.1. 表单标记<code>&lt;!-- nonportable embedded element omitted --></code>定义表单的开始位置和结束位置，表单提交时的内容就是表单中单的内容<br>基本格式：<code>&lt;!-- nonportable embedded element omitted --></code><br>常用属性：<br>name是表单名称，method是传送数据的方式，分为post(常用)和get两种方法，get方法提交时，会将表单的内容附加在url地址的后面，所以限制了提交的内容的长度，不超过8192个字符，且不具备保密性<br>post方式，提交时，将表单中的数据一并包含在表单主体中，一起传送到服务器中处理，没有数据大小限制<br>action:表单数据的处理程序的url地址，如果为空则使用当前文档的url地址，如果表单中不需要使用action属性也要指定其属性为其属性为"no&rdquo;<br>enctype:设置表单的资料的编码方式<br>target:和超链接的属性类似，用来指定目标窗口</p><p>8.2. 文本框和密码<code>&lt;input></code><br>基本语法：<code>&lt;input type="" name="" value="" size="" maxlength=""></code><br>属性介绍：<br>type属性：type属性有两个值，当type=&ldquo;text&rdquo;,表示文本输入框，当type=&ldquo;password&rdquo;,表示密码输入框<br>name属性：定义控件的名称<br>value属性：初始化值，打开浏览器时，文本框中的内容<br>size属性：设置控件的长度<br>manlength属性：输入框中最大允许输入的字符数<br>8.3. 提交，重置(恢复至初始值，不是清空，name可以验证效果)，普通按钮<br>提交按钮：当<code>&lt;input type="submit"></code>时，为提交按钮<br>重置按钮：当<code>&lt;input type="reset"></code>时，为重置按钮<br>《以上两个按钮必须放在form表单下才可以体现功能》<br>普通按钮：当<code>&lt;input type="button"></code>时，为普通按钮<br>8.4. 单选框和复选框<br>单选按钮：当type=radio时，为单选按钮<br>复选框：当type=checkbox时，为复选框<br>注意：单选框和复选框都可以使用checked属性来设置默认选中项<br>8.5. 隐藏域<br>隐藏文本框：当type=hidden时，为隐藏文本框<br>8.6. 多行文本域<br>用法，使用textarea标记可以实现一个，能够输入多行文本的区域<br>语法格式<code>&lt;textarea name="name" rows="value" cols="value" value="value">&lt;textarea></code><br>rows属性和cols属性分别用来指定，显示的行数和列数，单位是字符个数<br>8.7. 菜单下拉列表域<br><code>&lt;select>标记</code><br><code>&lt;option select="select默认选项">选项</code><br><code>&lt;/select></code></p><p><strong>案例代码</strong></p><figure class="highlight text"><pre tabindex=0><code>&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&#34;Content-Type&#34; Content=&#34;text/html; charset=utf-8&#34; /&gt;
+    &lt;title&gt;html中的框架&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form method=&#34;post&#34; action=&#34;&#34;&gt;
+        账号&lt;input type=&#34;text&#34; name=&#34;text&#34;/&gt;&lt;br/&gt;
+        密码&lt;input type=&#34;password&#34; name=&#34;password&#34;&gt;&lt;br/&gt;
+        &lt;input type=&#34;submit&#34; value=&#34;提交&#34;&gt;
+        &lt;input type=&#34;reset&#34; value=&#34;重置&#34;&gt;
+        &lt;input type=&#34;button&#34; value=&#34;按钮&#34;&gt;&lt;br/&gt;
+        性别&lt;input type=&#34;radio&#34; name=&#34;sex&#34; value=&#34;男&#34;&gt;男
+        &lt;input type=&#34;radio&#34; name=&#34;sex&#34; value=&#34;女&#34;&gt;女
+        &lt;input type=&#34;radio&#34; name=&#34;sex&#34; value=&#34;保密&#34;&gt;保密&lt;br/&gt;
+        爱好&lt;input type=&#34;checkBox&#34; name=&#34;ball&#34; value=&#34;篮球&#34;&gt;篮球
+        &lt;input type=&#34;checkBox&#34; name=&#34;ball&#34; value=&#34;足球&#34;&gt;足球
+        &lt;input type=&#34;checkBox&#34; name=&#34;ball&#34; value=&#34;排球&#34;&gt;排球&lt;br/&gt;
+        注释&lt;textarea rows=&#34;10&#34; cols=&#34;20&#34;&gt;今晚回家&lt;/textarea&gt;&lt;br/&gt;
+        回家方式&lt;select&gt;
+            &lt;option select=&#34;select&#34;&gt;火车&lt;/option&gt;
+            &lt;option&gt;汽车&lt;/option&gt;
+            &lt;option&gt;轮船&lt;/option&gt;
+            &lt;option&gt;飞机&lt;/option&gt;
+        &lt;/select&gt;&lt;br/&gt;
+        文件&lt;input type=&#34;file&#34;/&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure><div class=article-meta-bottom><div class=metrics><span>发布于 2017-07-13</span></div><div class=meta-actions><button class=share-button type=button data-url=https://hugo.mxsong.com/blog/html/>分享文章</button><button class=copy-link type=button data-url=https://hugo.mxsong.com/blog/html/>复制链接</button></div></div><div class=foot><a href=/blog/anaconda-cuda-cudnn-tensorflow-win10/>← Anaconda+CUDA+CUDNN+Tensorflow在Win10上安装总结</a><a href=/blog/java/>Java基础-内部类 →</a></div><footer class=sitefooter><span class=footer-mark><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7c-3 8-15 13-20 24-7 15 5 26 20 26s27-11 20-26C47 20 35 15 32 7z" fill="currentColor" opacity=".14"/><path d="M32 7c-3 8-15 13-20 24-7 15 5 26 20 26s27-11 20-26C47 20 35 15 32 7z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M25 20l7 5 7-5M16 30l8 6 8-6 8 6 8-6M15 41l9 6 8-6 8 6 9-6M24 51l8 5 8-5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+MXSONG · 松果博客</span><span>Powered by <a href=https://gohugo.io/ rel="noopener noreferrer">Hugo</a> · <a href=https://github.com/dreamay/hugo-theme-pine rel="noopener noreferrer">Theme Pine</a> · <a href=https://mxsong.com/ rel="noopener noreferrer">© 2026 MXSONG</a></span></footer></div></article></main><aside class=toc><h3>本文目录</h3><nav id=TableOfContents></nav></aside></div><button class=pine-back-to-top type=button aria-label=回到顶部 title=回到顶部 hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6M5 4h14"/></svg></button>
+<script src=/js/pine.js data-pine-strings='{"collapse_all":"全部折叠","copied":"已复制","copy_address":"请复制地址栏链接","copy_code":"复制代码","copy_link":"复制链接","copy_manual":"请手动选择复制","diagram_source":"查看图表源码","expand_all":"全部展开","link_copied":"链接已复制","search_empty":"未找到相关文章。","search_fallback":"全文搜索暂不可用，已显示标题匹配结果。","search_loading":"正在加载全文搜索…","search_results":"搜索结果","share":"分享文章","switch_to_dark":"切换到深色模式","switch_to_light":"切换到浅色模式","unavailable":"暂不可用"}' defer></script></body></html>
