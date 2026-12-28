@@ -149,12 +149,21 @@ const directoryToggle=document.querySelector('.pine-directory-toggle');
 const desktopDirectory=window.matchMedia('(min-width:731px)');
 if(directoryToggle){
  const key='pine-directory-collapsed',root=document.documentElement;
+ const controls=directoryToggle.parentElement;
+ const sidebar=directoryToggle.closest('.sidebar'),layout=sidebar.parentElement;
  let collapsed=false;
  try{collapsed=localStorage.getItem(key)==='true';}catch{}
  const update=(value,persist=false)=>{
+  const restoreFocus=desktopDirectory.matches&&(document.activeElement===directoryToggle||(value&&sidebar.contains(document.activeElement)));
   collapsed=value;
-  if(collapsed&&desktopDirectory.matches&&document.querySelector('#pine-directory')?.contains(document.activeElement))directoryToggle.focus();
-  if(collapsed)root.dataset.pineDirectoryCollapsed='true';else delete root.dataset.pineDirectoryCollapsed;
+  if(collapsed){
+   if(directoryToggle.parentElement!==layout)layout.insertBefore(directoryToggle,sidebar);
+   root.dataset.pineDirectoryCollapsed='true';
+  }else{
+   delete root.dataset.pineDirectoryCollapsed;
+   if(directoryToggle.parentElement!==controls)controls.append(directoryToggle);
+  }
+  if(restoreFocus)directoryToggle.focus({preventScroll:true});
   const label=t(collapsed?'open_directory':'collapse_directory');
   directoryToggle.setAttribute('aria-expanded',String(!collapsed));
   directoryToggle.setAttribute('aria-label',label);directoryToggle.title=label;
@@ -164,7 +173,7 @@ if(directoryToggle){
  window.addEventListener('storage',event=>{
   if(event.key===key||event.key===null)update(event.newValue==='true');
  });
- update(collapsed);directoryToggle.hidden=false;
+ directoryToggle.hidden=false;update(collapsed);
 }
 
 const menuBtn=document.querySelector('.mobile'),side=document.querySelector('.sidebar');
