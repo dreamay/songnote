@@ -205,11 +205,13 @@ header .themebadge:focus-visible,.text .sitefooter a:focus-visible{outline:2px s
 .toc #TableOfContents ul ul ul ul a,.toc #TableOfContents ul ul ul ul ul a{padding-left:32px}
 
 /* Optional site PV. Preserve the normal footer's small, muted typography. */
-.sitefooter.pine-sitefooter-with-pv{align-items:center;gap:8px 16px}
+.sitefooter.pine-sitefooter-with-pv{align-items:center;flex-wrap:wrap;gap:8px 16px}
 .pine-footer-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
 .pine-footer-credit{margin-left:auto}
-.pine-site-pv{white-space:nowrap;font-variant-numeric:tabular-nums}
-.sitefooter.pine-site-pv-only{justify-content:flex-start;margin-top:32px;padding-top:15px}
+.pine-site-pv{white-space:normal;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* Follow the main content width, including when the directory is collapsed. */
+.sitefooter{container-type:inline-size;flex-wrap:wrap;overflow-wrap:anywhere}
+@container (max-width:560px){.pine-footer-credit{margin-left:0;flex-basis:100%}}
 @media(max-width:600px){.pine-footer-credit{margin-left:0;flex-basis:100%}}
 
 /* Desktop directory toggle: next to category folding; a compact left rail restores the hidden column. */
