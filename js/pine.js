@@ -109,7 +109,7 @@ if(searchInput&&searchPanel){
  };
  const render=(rows,query,terms,message='')=>{
    const results=matches(rows,query,terms);
-   status.textContent=[message,(results.length?t('search_results')+': '+results.length:t('search_empty'))].filter(Boolean).join(' ');
+   status.textContent=[message,(results.length?t('search_results')+': '+results.length:(message===t('search_loading')?'':t('search_empty')))].filter(Boolean).join(' ');
    const fragment=document.createDocumentFragment();
    for(const row of results){
      const item=document.createElement('li'),link=document.createElement('a'),title=document.createElement('strong');
@@ -176,18 +176,106 @@ if(directoryToggle){
  directoryToggle.hidden=false;update(collapsed);
 }
 
+// One search index, one directory, one article outline: reuse them in accessible overlays.
 const menuBtn=document.querySelector('.mobile'),side=document.querySelector('.sidebar');
-if(menuBtn&&side){
- const setMenu=open=>{side.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));};
- menuBtn.addEventListener('click',()=>setMenu(!side.classList.contains('open')));
- desktopDirectory.addEventListener('change',event=>{
-  if(event.matches){
-   if(document.documentElement.dataset.pineDirectoryCollapsed==='true'&&side.contains(document.activeElement))directoryToggle?.focus();
-   setMenu(false);
-  }else if(document.activeElement===directoryToggle)menuBtn.focus();
+const headerSearch=document.querySelector('.pine-header-search'),toc=document.querySelector('.toc');
+const overlayDesktop=window.matchMedia('(min-width:731px)');
+if(menuBtn&&side&&headerSearch&&searchInput){
+ const root=document.documentElement,brand=document.querySelector('header .brand');
+ const scrim=document.createElement('div');scrim.className='pine-overlay-scrim';scrim.hidden=true;document.body.append(scrim);
+ const drawerHead=panel=>{
+  const head=document.createElement('div');head.className='pine-drawer-head';head.hidden=true;
+  const title=document.createElement('strong');title.className='pine-drawer-title';
+  const close=document.createElement('button');close.className='pine-drawer-close';close.type='button';close.textContent='×';close.setAttribute('aria-label',t('close'));close.title=t('close');
+  head.append(title,close);panel.prepend(head);return {head,title,close};
+ };
+ const sideHead=drawerHead(side);
+ const nav=document.querySelector('.topnav')?.cloneNode(true);
+ if(nav){nav.className='pine-drawer-nav';nav.setAttribute('aria-label',t('open_menu'));nav.hidden=true;sideHead.head.after(nav);}
+ let tocBtn,tocHead,active;
+ if(toc?.querySelector('a[href^="#"]')){
+  tocHead=drawerHead(toc);
+  tocBtn=document.createElement('button');tocBtn.className='pine-toc-toggle';tocBtn.type='button';
+  tocBtn.setAttribute('aria-controls','pine-toc');tocBtn.setAttribute('aria-expanded','false');tocBtn.textContent=t('toc');
+  document.querySelector('.doc>.text')?.before(tocBtn);
+ }
+ const visible=el=>!!el?.getClientRects().length&&!el.hidden&&getComputedStyle(el).visibility!=='hidden';
+ const closeOverlay=(restore=true)=>{
+  if(!active)return;
+  const {panel,head,trigger,mode}=active;active=null;
+  if(mode==='search'&&searchInput.value){searchInput.value='';searchInput.dispatchEvent(new Event('input'));}
+  panel.classList.remove('open','pine-overlay-open','pine-search-open','pine-menu-open');
+  head.head.hidden=true;if(nav)nav.hidden=true;
+  panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');
+  trigger.setAttribute('aria-expanded','false');scrim.hidden=true;document.body.classList.remove('pine-overlay-active');
+  if(restore)(visible(trigger)?trigger:visible(headerSearch)?headerSearch:brand)?.focus({preventScroll:true});
+ };
+ const openOverlay=(mode,trigger)=>{
+  closeOverlay(false);
+  const panel=mode==='toc'?toc:side,head=mode==='toc'?tocHead:sideHead;
+  if(!panel||!head)return;
+  active={mode,panel,head,trigger};
+  const label=t(mode==='search'?'search_title':mode==='toc'?'toc':'open_menu');
+  head.title.textContent=label;head.head.hidden=false;if(nav)nav.hidden=mode!=='menu';
+  panel.classList.add('open','pine-overlay-open');
+  if(mode==='search')panel.classList.add('pine-search-open');else if(mode==='menu')panel.classList.add('pine-menu-open');
+  panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',label);
+  trigger.setAttribute('aria-expanded','true');scrim.hidden=false;document.body.classList.add('pine-overlay-active');
+  (mode==='search'?searchInput:head.close).focus({preventScroll:true});
+ };
+ const toggle=(mode,btn)=>active?.mode===mode?closeOverlay():openOverlay(mode,btn);
+ menuBtn.addEventListener('click',()=>toggle('menu',menuBtn));
+ headerSearch.addEventListener('click',()=>toggle('search',headerSearch));
+ tocBtn?.addEventListener('click',()=>toggle('toc',tocBtn));
+ sideHead.close.addEventListener('click',()=>closeOverlay());
+ tocHead?.close.addEventListener('click',()=>closeOverlay());
+ scrim.addEventListener('click',()=>closeOverlay());
+ overlayDesktop.addEventListener('change',event=>{
+  if(event.matches&&active&&active.mode!=='search')closeOverlay();
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){setMenu(false);menuBtn.focus();}});
- side.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+ const closeOnLink=panel=>panel?.addEventListener('click',e=>{if(active?.panel===panel&&e.target.closest('a'))closeOverlay(panel===toc);});
+ closeOnLink(side);closeOnLink(toc);
+ document.addEventListener('keydown',e=>{
+  if(!active)return;
+  if(e.key==='Escape'){e.preventDefault();closeOverlay();return;}
+  if(e.key!=='Tab')return;
+  const all=[...active.panel.querySelectorAll('a[href],button,input,summary,[tabindex]')].filter(el=>visible(el)&&!el.disabled&&el.tabIndex>=0);
+  if(!all.length){e.preventDefault();return;}
+  const current=all.indexOf(document.activeElement);
+  if(e.shiftKey&&(current<=0)){e.preventDefault();all[all.length-1].focus();}
+  else if(!e.shiftKey&&(current===-1||current===all.length-1)){e.preventDefault();all[0].focus();}
+ });
+ root.classList.add('pine-ui-ready');headerSearch.hidden=false;
+}
+// Highlight the current section without changing existing heading anchors.
+if(toc){
+ const headings=[...toc.querySelectorAll('a[href^="#"]')].flatMap(link=>{
+  try{const target=document.getElementById(decodeURIComponent(link.hash.slice(1)));return target?[{link,target}]:[];}catch{return [];}
+ });
+ if(headings.length){
+  let scheduled=false,current;
+  const update=()=>{
+   scheduled=false;let next=headings[0];
+   for(const entry of headings){if(entry.target.getBoundingClientRect().top<=120)next=entry;else break;}
+   if(next===current)return;
+   current?.link.classList.remove('pine-current');current?.link.removeAttribute('aria-current');
+   current=next;current.link.classList.add('pine-current');current.link.setAttribute('aria-current','location');
+  };
+  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('hashchange',schedule);update();
+ }
+}
+// Body images can open their actual source; links authored in Markdown stay untouched.
+if(document.querySelector('.article-meta-bottom')){
+ for(const img of document.querySelectorAll('.doc .text img')){
+  if(img.closest('a,button,.mermaid-preview,.friend-icon')||!img.getAttribute('src'))continue;
+  try{
+   const url=new URL(img.getAttribute('src'),location.href);
+   if(!['http:','https:'].includes(url.protocol))continue;
+   const link=document.createElement('a');link.className='pine-image-link';link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.title=t('view_image');link.setAttribute('aria-label',[t('view_image'),img.alt].filter(Boolean).join(': '));
+   img.before(link);link.append(img);
+  }catch{}
+ }
 }
 document.querySelectorAll('.text figure.highlight').forEach(f=>{let lang=[...f.classList].find(x=>x!=='highlight')||'text';let bar=document.createElement('div');bar.className='codebar';let label=document.createElement('span');label.textContent=lang==='plaintext'?'TEXT':lang==='pine-diagram'?'MERMAID':lang.toUpperCase();let btn=document.createElement('button');btn.className='copy';btn.textContent=t('copy_code');btn.type='button';btn.onclick=async()=>{const data=f.querySelector('.code pre')?.innerText||f.querySelector('pre')?.innerText||'';const ok=await copyText(data);btn.textContent=ok?t('copied'):t('copy_manual');setTimeout(()=>btn.textContent=t('copy_code'),1500)};bar.append(label,btn);f.prepend(bar)});
 
@@ -240,7 +328,7 @@ if((view||siteView)&&!window.__pinePageviewStarted){
   const fields=[['page_pv',view],['site_pv',siteView]].filter(([,el])=>el);
   const count=async(method)=>{
     const ctrl=new AbortController();
-    const timer=setTimeout(()=>ctrl.abort(),20000);
+    const timer=setTimeout(()=>ctrl.abort(),method==='POST'?5000:2000);
     try{
       const r=await fetch('https://bsz.iirose.cn/api',{method,headers:{'x-bsz-referer':location.origin+location.pathname},credentials:'omit',signal:ctrl.signal});
       if(!r.ok)throw Error('counter offline');
@@ -252,7 +340,7 @@ if((view||siteView)&&!window.__pinePageviewStarted){
   const show=(data,pending)=>pending.filter(([field,el])=>{
     const n=data[field];
     if(!Number.isSafeInteger(n)||n<0)return true;
-    el.textContent=n.toLocaleString(document.documentElement.lang||'zh-CN');
+    el.removeAttribute('aria-label');el.textContent=n.toLocaleString(document.documentElement.lang||'zh-CN');
     return false;
   });
   // A failed POST might have been recorded; never report twice. GET only
@@ -261,7 +349,7 @@ if((view||siteView)&&!window.__pinePageviewStarted){
     let pending=fields;
     try{pending=show(await count('POST'),pending)}catch{}
     if(pending.length){try{pending=show(await count('GET'),pending)}catch{}}
-    pending.forEach(([,el])=>{el.textContent=t('unavailable')});
+    pending.forEach(([,el])=>{el.removeAttribute('aria-label');el.textContent=t('unavailable')});
   })();
 }
 
