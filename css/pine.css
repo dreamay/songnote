@@ -210,12 +210,12 @@ header .themebadge:focus-visible,.text .sitefooter a:focus-visible{outline:2px s
 /* Optional site PV. Preserve the normal footer's small, muted typography. */
 .sitefooter.pine-sitefooter-with-pv{align-items:center;flex-wrap:wrap;gap:8px 16px}
 .pine-footer-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
-.pine-footer-credit{margin-left:auto}
+.pine-footer-right{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-left:auto;min-width:0}
 .pine-site-pv{white-space:normal;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 /* Follow the main content width, including when the directory is collapsed. */
 .sitefooter{container-type:inline-size;flex-wrap:wrap;overflow-wrap:anywhere}
-@container (max-width:560px){.pine-footer-credit{margin-left:0;flex-basis:100%}}
-@media(max-width:600px){.pine-footer-credit{margin-left:0;flex-basis:100%}}
+@container (max-width:560px){.pine-footer-right{margin-left:0;flex-basis:100%}}
+@media(max-width:600px){.pine-footer-right{margin-left:0;flex-basis:100%}}
 
 /* Desktop directory toggle: next to category folding; a compact left rail restores the hidden column. */
 .directory-controls{display:flex;align-items:center;gap:4px;flex:none}
@@ -303,5 +303,6 @@ body.pine-overlay-active{overflow:hidden}
 .pine-image-link{display:block;max-width:100%;cursor:zoom-in}
 .pine-image-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
 .sitefooter.pine-footer-full{align-items:center;flex-wrap:wrap;gap:8px 16px}
-.pine-rss{font-weight:550}
+.pine-rss{display:inline-flex;align-items:center;gap:4px;font-weight:400;white-space:nowrap}
+.pine-rss svg{flex:none}
 #busuanzi_value_page_pv,#busuanzi_value_site_pv{display:inline-block;min-inline-size:3.5ch;font-variant-numeric:tabular-nums}
